@@ -1,0 +1,21 @@
+<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Outer Isometric Hexagon -->
+  <path
+    d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"
+    stroke="#FFFFFF"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-dasharray="2.4 2.4"
+  />
+  <!-- Inner Y-Axis Cube Edges -->
+  <path
+    d="M4 7.5L12 12M12 12L20 7.5M12 12V21"
+    stroke="#FFFFFF"
+    stroke-opacity="0.75"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-dasharray="2.4 2.4"
+  />
+</svg>
