@@ -3,8 +3,55 @@ local RoomForgeScanner = {
     state = "IDLE", -- IDLE | SCANNING | BUILDING | RENDERED
     elapsedTime = 0.0,
     scanDuration = 30.0,
-    capturedFrames = 0
+    capturedFrames = 0,
+    cubeSvgPath = nil
 }
+
+-- Locate the dotted-cube SVG next to this script (or relative to the current
+-- working directory) and expose its path to the Android UI bridge.
+function RoomForgeScanner:detectCubeSvg()
+    local candidates = {}
+    local source = nil
+
+    if debug and debug.getinfo then
+        local info = debug.getinfo(1, "S")
+        if info and info.source then
+            source = info.source
+        end
+    end
+
+    if source and source:sub(1, 1) == "@" then
+        source = source:sub(2)
+        local slash = math.max(
+            (source:match("^.*[/]") and #source:match("^.*[/]")) or 0,
+            (source:match("^.*\\") and #source:match("^.*\\")) or 0
+        )
+        if slash > 0 then
+            table.insert(candidates, source:sub(1, slash) .. "cube.svg")
+        end
+    end
+
+    table.insert(candidates, "./cube.svg")
+    table.insert(candidates, "cube.svg")
+
+    local checked = {}
+    for _, path in ipairs(candidates) do
+        if not checked[path] then
+            checked[path] = true
+            local file = io.open(path, "rb")
+            if file then
+                file:close()
+                self.cubeSvgPath = path
+                return path
+            end
+        end
+    end
+
+    self.cubeSvgPath = nil
+    return nil
+end
+
+RoomForgeScanner:detectCubeSvg()
 
 -- 1. Triggered when the user taps the dotted cube button
 function RoomForgeScanner:onDottedCubePressed()
