@@ -2,7 +2,7 @@
 #include "dormouse_chip.hpp"
 #include <cmath>
 #include <algorithm>
-
+#include <iostream>
 static constexpr uint32_t DORMOUSE_UNLOCK_SIGNATURE = 0xD023005E;
 
 extern "C" bool dormouse_probe_hardware(uint32_t magic_key) {
